@@ -1,0 +1,1647 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "WordPress - Grupo 4",
+    "owner": "Grupo 4",
+    "description": "WordPress 6.9.4 (Apache + PHP 8.3.31) detrás de un WAF Nginx + ModSecurity CRS, con MariaDB 11.8.9, desplegado con Docker Compose.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Víctor Menéndez Mata"
+      },
+      {
+        "name": "Daniel García Miyares"
+      },
+      {
+        "name": "Diego García González"
+      },
+      {
+        "name": "Guillermo Sobrino Rodríguez"
+      },
+      {
+        "name": "Izan Prendes García"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "En el aula",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 260,
+              "y": 30
+            },
+            "size": {
+              "width": 860,
+              "height": 570
+            },
+            "attrs": {
+              "text": {
+                "text": "Equipo con Docker (VM del aula)"
+              },
+              "body": {
+                "strokeWidth": 2,
+                "strokeDasharray": "6 4",
+                "stroke": "#cc0000"
+              },
+              "headerText": {
+                "text": "Equipo con Docker (VM del aula)"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": 0,
+            "id": "4a72ab6f-9ab3-4dd1-8a4c-c814c475ff2b",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Equipo con Docker (VM del aula)",
+              "description": "Solo el WAF publica 8080 (HTTP→301) y 8443 (HTTPS)",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "containedElements": [
+                "a14976b7-0bc1-4f68-ac70-4438b56e852f",
+                "18ec104c-6e27-4d48-ad17-13c3b7c87b28",
+                "acc3eb5b-5afb-4714-a6d7-4e01e82b0ac3",
+                "b8ec216a-7674-451a-9c0b-973279e5664a",
+                "eec4dbfe-5e6d-4e70-90ee-7fee799cbd9c",
+                "dda84eb0-e707-4eef-afa7-14fc871ea942"
+              ],
+              "crossingFlows": [
+                "b93c2d7d-76c3-4b12-a8c0-a0aad10db998",
+                "1bbbcdc2-88fa-4f14-98a3-776e2e17c6cc",
+                "0ccc41f6-b3e6-4243-ab29-64c81b02260b"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 540,
+              "y": 60
+            },
+            "size": {
+              "width": 560,
+              "height": 520
+            },
+            "attrs": {
+              "text": {
+                "text": "Red interna de Compose"
+              },
+              "body": {
+                "strokeWidth": 2,
+                "strokeDasharray": "6 4",
+                "stroke": "#cc0000"
+              },
+              "headerText": {
+                "text": "Red interna de Compose"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": 0,
+            "id": "a14976b7-0bc1-4f68-ac70-4438b56e852f",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Red interna de Compose",
+              "description": "WordPress y MariaDB no publican puertos",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "containedElements": [
+                "acc3eb5b-5afb-4714-a6d7-4e01e82b0ac3",
+                "b8ec216a-7674-451a-9c0b-973279e5664a",
+                "eec4dbfe-5e6d-4e70-90ee-7fee799cbd9c"
+              ],
+              "crossingFlows": [
+                "6b796303-b48c-4bf1-b417-5baf14d41f0a",
+                "0ccc41f6-b3e6-4243-ab29-64c81b02260b",
+                "a8d279a2-1bb2-47f9-82d2-4a3c76d964ee"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 70
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Visitante (navegador)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "3eca5256-eaf3-4e99-8d13-63281a9944c0"
+                },
+                {
+                  "group": "right",
+                  "id": "f9b8147a-1735-4a2d-b6d4-2e1fa15cbf76"
+                },
+                {
+                  "group": "bottom",
+                  "id": "fb96e0fa-4747-4dec-b1c4-21cc3cc27b92"
+                },
+                {
+                  "group": "left",
+                  "id": "78dc944d-fe26-4f1c-9b22-53f31166779e"
+                }
+              ]
+            },
+            "id": "a1fe3e3b-b781-481d-82ae-79fe76d6889c",
+            "data": {
+              "name": "Visitante (navegador)",
+              "description": "Usuario anónimo que lee el sitio",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false,
+              "type": "tm.Actor"
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 210
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Administrador o editor"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "9141aac5-11c7-4eeb-9764-4453e53f1c04"
+                },
+                {
+                  "group": "right",
+                  "id": "c9620809-2160-450c-82da-ad5f264c34f3"
+                },
+                {
+                  "group": "bottom",
+                  "id": "803a72c7-48bc-4ca0-b272-11e6ebf1bff6"
+                },
+                {
+                  "group": "left",
+                  "id": "1d20453e-ef31-4887-82b6-9bdec8f2ae66"
+                }
+              ]
+            },
+            "id": "3a9cbc71-bf8f-4b66-803c-26ee47a69992",
+            "data": {
+              "name": "Administrador o editor",
+              "description": "Usuario con rol (administrador creado en el asistente)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false,
+              "type": "tm.Actor"
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 330
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "wordpress.org"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a6300ce6-6c8a-4652-8ea8-929c8d91de1f"
+                },
+                {
+                  "group": "right",
+                  "id": "1f47be6c-513b-4c8a-84d1-aa19718098c6"
+                },
+                {
+                  "group": "bottom",
+                  "id": "34f47dc5-2c5a-4ee5-afd9-c10a45576fae"
+                },
+                {
+                  "group": "left",
+                  "id": "46a3abc7-0957-47d9-8bfe-1a1ca93d3426"
+                }
+              ]
+            },
+            "id": "cff29b47-2ef5-4198-b6ca-9fb547188c52",
+            "data": {
+              "name": "wordpress.org",
+              "description": "Origen de actualizaciones de núcleo, temas y plugins",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false,
+              "type": "tm.Actor"
+            }
+          },
+          {
+            "position": {
+              "x": 310,
+              "y": 160
+            },
+            "size": {
+              "width": 180,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "WAF Nginx + ModSecurity (TLS)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a6cf21a0-fe1a-49fa-a88c-7005b02fc828"
+                },
+                {
+                  "group": "right",
+                  "id": "1a6e7971-2a83-4db5-b244-3bb03f9683a2"
+                },
+                {
+                  "group": "bottom",
+                  "id": "4bcab7ee-b380-4c11-bd98-f6228158378f"
+                },
+                {
+                  "group": "left",
+                  "id": "a00b7632-b231-4c77-8c31-66891e07fe9e"
+                }
+              ]
+            },
+            "id": "18ec104c-6e27-4d48-ad17-13c3b7c87b28",
+            "data": {
+              "name": "WAF Nginx + ModSecurity (TLS)",
+              "description": "owasp/modsecurity-crs:nginx-alpine, usuario nginx (no root); termina TLS en 8443 y redirige 8080 con 301",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "8b7be2c9-e88f-4586-805c-3fc7e33f970d",
+                  "title": "Versiones visibles en cabeceras y readme.html",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Un visitante anónimo puede conocer la versión exacta de Nginx y de PHP en el WAF porque las cabeceras Server y X-Powered-By (PHP 8.3.31) y /readme.html se muestran sin ocultar, lo que provoca que pueda buscar vulnerabilidades concretas de esas versiones.",
+                  "mitigation": "server_tokens off, proxy_hide_header X-Powered-By, expose_php = Off y bloquear /readme.html y /license.txt en el WAF.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": "Prob. 7,38 (Alto) · Impacto 1,25 (Bajo) → Media"
+                },
+                {
+                  "id": "cafeed6c-d20a-4f01-b64d-8a239c4c679c",
+                  "title": "WAF único sin límites de recursos",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Un atacante puede saturar el WAF con peticiones costosas en los puertos 8080 y 8443 porque es el único punto de entrada y no se han fijado límites de CPU, memoria ni de conexiones, lo que provoca que el sitio deje de responder.",
+                  "mitigation": "Verificar compose.yaml y añadir mem_limit/cpus, limit_req y limit_conn en Nginx, y reglas de rate limiting en ModSecurity.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": "Prob. 5,88 (Medio) · Impacto 2,50 (Bajo) → Baja"
+                },
+                {
+                  "id": "d84a2b71-9f03-4d22-8a33-55e32f7710aa",
+                  "title": "Sesión de administración robable en el primer HTTP",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "Un alumno de la red del aula puede capturar la cookie de sesión de wp-admin en el puerto 8080 del WAF porque la primera petición viaja por HTTP antes de la redirección 301 y no hay cabecera HSTS, lo que provoca que se haga pasar por el administrador.",
+                  "mitigation": "Añadir Strict-Transport-Security, cookies Secure y HttpOnly, y no publicar el puerto 8080 salvo para la redirección.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": "Prob. 5,25 (Medio) · Impacto 4,25 (Medio) → Media"
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "No root (nginx)",
+              "type": "tm.Process"
+            }
+          },
+          {
+            "position": {
+              "x": 580,
+              "y": 230
+            },
+            "size": {
+              "width": 190,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "WordPress (Apache + PHP 8.3)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "c79e3014-c726-47a0-ac74-61b2ebee1c07"
+                },
+                {
+                  "group": "right",
+                  "id": "fa45ee27-af06-43da-a0fb-c00ed6307f6d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "40d07b9b-922c-48bd-a271-f9fd2991e3da"
+                },
+                {
+                  "group": "left",
+                  "id": "0aefac77-cbe5-4a0f-b2f4-9065bd59d355"
+                }
+              ]
+            },
+            "id": "acc3eb5b-5afb-4714-a6d7-4e01e82b0ac3",
+            "data": {
+              "name": "WordPress (Apache + PHP 8.3)",
+              "description": "wordpress:6-apache; Apache escucha 80 interno; PID 1 como root y workers como www-data",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "7cd05923-0c6f-4dea-bb27-20e124ad2871",
+                  "title": "Apache arranca como root en el contenedor",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "Un atacante que consiga ejecutar código en WordPress puede obtener privilegios de root dentro del contenedor porque el proceso principal de Apache (PID 1) corre como root, lo que provoca que pueda leer secretos y modificar el sistema de ficheros del contenedor.",
+                  "mitigation": "Imagen que corra como usuario no root (wordpress:fpm con usuario dedicado o apache sin privilegios), read_only: true, cap_drop: [ALL] y no-new-privileges.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": "Prob. 5,50 (Medio) · Impacto 5,75 (Medio) → Media"
+                },
+                {
+                  "id": "7785bdad-17d2-4c3b-be48-c66dd41dd507",
+                  "title": "Instalador /wp-admin/install.php abierto",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Un visitante puede completar el asistente y crear el primer administrador en WordPress porque /wp-admin/install.php responde hasta que se termina la instalación, lo que provoca que un tercero se quede con el control total del sitio.",
+                  "mitigation": "Completar el asistente inmediatamente tras el arranque (hecho: administrador creado) y no exponer el puerto antes; automatizar la instalación con WP-CLI.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": "Prob. 6,88 (Alto) · Impacto 7,00 (Alto) → Crítica"
+                },
+                {
+                  "id": "a80f0914-d0b0-473b-bf83-ab248c5595f9",
+                  "title": "Apache solo ve la IP del WAF",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Un atacante puede ocultar su IP real en los logs de WordPress porque todas las peticiones llegan desde el WAF y Apache registra la IP del proxy, lo que provoca que los registros de Apache no permitan identificar el origen de un ataque.",
+                  "mitigation": "Configurar RemoteIPHeader X-Forwarded-For con mod_remoteip y RemoteIPTrustedProxy, y conservar los logs del WAF (audit log de ModSecurity).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": "Prob. 6,25 (Alto) · Impacto 2,75 (Bajo) → Media"
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "PID 1 root; workers www-data",
+              "type": "tm.Process"
+            }
+          },
+          {
+            "position": {
+              "x": 880,
+              "y": 90
+            },
+            "size": {
+              "width": 200,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "MariaDB 11"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "44bb7229-f8a8-4bd2-849c-074b26381c44"
+                },
+                {
+                  "group": "right",
+                  "id": "283c1d6a-549b-4177-8b08-f71455fa777a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "86825652-0b61-4044-8463-77f48a9d6f5f"
+                },
+                {
+                  "group": "left",
+                  "id": "60fdf93b-ee51-4372-9362-d45eac70ff4f"
+                }
+              ]
+            },
+            "id": "b8ec216a-7674-451a-9c0b-973279e5664a",
+            "data": {
+              "name": "MariaDB 11",
+              "description": "Volumen g4a2-wordpress_db en /var/lib/mysql; contraseña en secrets/db_password.txt",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false,
+              "type": "tm.Store"
+            }
+          },
+          {
+            "position": {
+              "x": 880,
+              "y": 260
+            },
+            "size": {
+              "width": 200,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Ficheros: plugins, temas y uploads"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f0b13992-4d03-447b-b9da-dc7a7cdb40cd"
+                },
+                {
+                  "group": "right",
+                  "id": "8afac63f-2b23-4a28-8404-478a0fb0d196"
+                },
+                {
+                  "group": "bottom",
+                  "id": "bfce3ed0-a332-4e95-9305-ddf093c189ce"
+                },
+                {
+                  "group": "left",
+                  "id": "f79a0d27-47d9-42b7-b790-1470ad54d568"
+                }
+              ]
+            },
+            "id": "eec4dbfe-5e6d-4e70-90ee-7fee799cbd9c",
+            "data": {
+              "name": "Ficheros: plugins, temas y uploads",
+              "description": "/var/www/html (volumen wp): wp-config.php, wp-content/plugins, themes y uploads",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "67ae4f19-4564-486f-b9bc-d73a684ac90a",
+                  "title": "Volumen de ficheros modificable por el contenedor",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Un atacante con ejecución de código puede modificar wp-config.php, temas o plugins en el volumen de WordPress porque todo /var/www/html es escribible por el proceso de PHP, lo que provoca persistencia de una puerta trasera aunque se recree el contenedor.",
+                  "mitigation": "Montar solo wp-content/uploads como escribible, wp-config.php de solo lectura, desactivar el editor de ficheros (DISALLOW_FILE_EDIT) y vigilar la integridad (wp core verify-checksums).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": "Prob. 4,75 (Medio) · Impacto 5,00 (Medio) → Media"
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false,
+              "type": "tm.Store"
+            }
+          },
+          {
+            "position": {
+              "x": 310,
+              "y": 440
+            },
+            "size": {
+              "width": 190,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Secretos y certificados"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "892e418c-4f70-473b-bd23-689b345edded"
+                },
+                {
+                  "group": "right",
+                  "id": "11c9f146-5920-4ba5-b0d3-15541a8b928d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "2e3373f4-5177-436e-9f08-5c12af423927"
+                },
+                {
+                  "group": "left",
+                  "id": "09d87989-5c39-4752-ac8d-89adf2b19412"
+                }
+              ]
+            },
+            "id": "dda84eb0-e707-4eef-afa7-14fc871ea942",
+            "data": {
+              "name": "Secretos y certificados",
+              "description": "secrets/db_password.txt y certs/localhost.key (clave privada TLS)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "b1f2a9c4-3e71-4d8a-9c12-7f6e5d4c3b2a",
+                  "title": "Secretos en ficheros planos del proyecto",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Un alumno con acceso al repositorio o a la carpeta del proyecto puede leer certs/localhost.key y secrets/db_password.txt porque son ficheros en texto plano dentro del directorio de trabajo, lo que provoca que descifre el tráfico TLS o entre en la base de datos.",
+                  "mitigation": "Incluir certs/ y secrets/ en .gitignore (comprobar con git status), permisos 600, y usar Docker secrets o un gestor de secretos; regenerar si se filtran.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": "Prob. 4,50 (Medio) · Impacto 5,50 (Medio) → Media"
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false,
+              "type": "tm.Store"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Visitas",
+              "description": "El HTTP responde con redirección 301 a HTTPS",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP 8080 → 301 / HTTPS 8443",
+              "threats": [],
+              "trustBoundaryIds": [
+                "4a72ab6f-9ab3-4dd1-8a4c-c814c475ff2b"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Visitas"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "b93c2d7d-76c3-4b12-a8c0-a0aad10db998",
+            "visible": true,
+            "source": {
+              "cell": "a1fe3e3b-b781-481d-82ae-79fe76d6889c"
+            },
+            "target": {
+              "cell": "18ec104c-6e27-4d48-ad17-13c3b7c87b28"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "wp-admin, wp-login y xmlrpc",
+              "description": "Panel de administración",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS (8443)",
+              "threats": [],
+              "trustBoundaryIds": [
+                "4a72ab6f-9ab3-4dd1-8a4c-c814c475ff2b"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "wp-admin, wp-login y xmlrpc"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "1bbbcdc2-88fa-4f14-98a3-776e2e17c6cc",
+            "visible": true,
+            "source": {
+              "cell": "3a9cbc71-bf8f-4b66-803c-26ee47a69992"
+            },
+            "target": {
+              "cell": "18ec104c-6e27-4d48-ad17-13c3b7c87b28"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Peticiones ya filtradas por ModSecurity",
+              "description": "Reverse proxy hacia Apache",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (80)",
+              "threats": [],
+              "trustBoundaryIds": [
+                "a14976b7-0bc1-4f68-ac70-4438b56e852f"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Peticiones ya filtradas por ModSecurity"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "6b796303-b48c-4bf1-b417-5baf14d41f0a",
+            "visible": true,
+            "source": {
+              "cell": "18ec104c-6e27-4d48-ad17-13c3b7c87b28"
+            },
+            "target": {
+              "cell": "acc3eb5b-5afb-4714-a6d7-4e01e82b0ac3"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Consultas SQL",
+              "description": "WordPress usa PHP para hablar con MariaDB",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "MySQL sobre TCP (3306)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Consultas SQL"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "83ef4a07-3f52-4977-b72b-f855e721581a",
+            "visible": true,
+            "source": {
+              "cell": "acc3eb5b-5afb-4714-a6d7-4e01e82b0ac3"
+            },
+            "target": {
+              "cell": "b8ec216a-7674-451a-9c0b-973279e5664a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Lectura y escritura de ficheros",
+              "description": "Plugins, temas, uploads y wp-config.php",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Sistema de ficheros (volumen)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Lectura y escritura de ficheros"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "9b8deef1-9ee1-4165-91c5-ff4a3f720fa7",
+            "visible": true,
+            "source": {
+              "cell": "acc3eb5b-5afb-4714-a6d7-4e01e82b0ac3"
+            },
+            "target": {
+              "cell": "eec4dbfe-5e6d-4e70-90ee-7fee799cbd9c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Descarga de actualizaciones",
+              "description": "Núcleo, temas y plugins desde wordpress.org",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "a4d9c8e2-5b13-4f76-8e21-3c9b7a6d5e4f",
+                  "title": "Plugin o tema malicioso instalado desde fuera",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Un atacante puede introducir código malicioso en WordPress en el flujo 6 (actualizaciones) porque se instalan plugins y temas de terceros sin fijar versiones ni revisar su procedencia, lo que provoca la ejecución de código del atacante con los permisos del sitio.",
+                  "mitigation": "Inventario de plugins con versión, instalar solo plugins mantenidos, escaneo con WPScan, ventana de actualizaciones y copia de seguridad previa.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": "Prob. 5,38 (Medio) · Impacto 6,75 (Alto) → Alta"
+                }
+              ],
+              "trustBoundaryIds": [
+                "4a72ab6f-9ab3-4dd1-8a4c-c814c475ff2b",
+                "a14976b7-0bc1-4f68-ac70-4438b56e852f"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Descarga de actualizaciones"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "0ccc41f6-b3e6-4243-ab29-64c81b02260b",
+            "visible": true,
+            "source": {
+              "cell": "acc3eb5b-5afb-4714-a6d7-4e01e82b0ac3"
+            },
+            "target": {
+              "cell": "cff29b47-2ef5-4198-b6ca-9fb547188c52"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Clave privada TLS",
+              "description": "certs/localhost.key",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Fichero montado (lectura)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Clave privada TLS"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "81389b80-0d60-4ffe-ae1d-7bfb0092c7c4",
+            "visible": true,
+            "source": {
+              "cell": "dda84eb0-e707-4eef-afa7-14fc871ea942"
+            },
+            "target": {
+              "cell": "18ec104c-6e27-4d48-ad17-13c3b7c87b28"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Contraseña de la base de datos",
+              "description": "secrets/db_password",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Fichero montado (lectura)",
+              "threats": [],
+              "trustBoundaryIds": [
+                "a14976b7-0bc1-4f68-ac70-4438b56e852f"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Contraseña de la base de datos"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "a8d279a2-1bb2-47f9-82d2-4a3c76d964ee",
+            "visible": true,
+            "source": {
+              "cell": "dda84eb0-e707-4eef-afa7-14fc871ea942"
+            },
+            "target": {
+              "cell": "acc3eb5b-5afb-4714-a6d7-4e01e82b0ac3"
+            },
+            "vertices": []
+          }
+        ],
+        "description": "DFD de la aplicación en el aula, con fronteras de confianza y amenazas STRIDE."
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 9
+  }
+}
